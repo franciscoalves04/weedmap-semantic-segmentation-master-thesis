@@ -13,11 +13,11 @@ from model import ResUNetA_d6
 
 def train_model():
     # CONFIGURATION 
-    selected_bands = ["NIR", "R", "G"]
+    selected_bands = ["R", "G", "B"]
     band_string = "_".join(selected_bands)
     
-    num_epochs = 100
-    batch_size = 16
+    num_epochs = 75
+    batch_size = 8
     learning_rate = 1e-4
     
     # Paths setup
@@ -46,8 +46,8 @@ def train_model():
     train_data = ConcatDataset([dataset_000, dataset_001, dataset_002])
     val_data = dataset_004
 
-    # DataLoaders
-    train_dataloader = DataLoader(train_data, batch_size=batch_size, shuffle=True)
+    # DataLoaders (drop_last=True added to prevent batch_size=1 errors in BatchNorm at final layer)
+    train_dataloader = DataLoader(train_data, batch_size=batch_size, shuffle=True, drop_last=True)
     val_dataloader = DataLoader(val_data, batch_size=batch_size, shuffle=False)
 
     # --- MODEL, LOSS and OPTIMIZER ---
